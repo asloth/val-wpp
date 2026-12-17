@@ -1,0 +1,49 @@
+{
+  "botPhoneNumber": "51999999999",
+  "excel": {
+    "filePath": "examples/mock-prompts.xlsx",
+    "sheetName": "Pruebas",
+    "columns": {
+      "caseId": "case_id",
+      "mode": "mode",
+      "sessionId": "session_id",
+      "turn": "turn",
+      "prompt": "prompt",
+      "botResponse": "bot_response",
+      "status": "status",
+      "latencyMs": "latency_ms",
+      "messageCount": "message_count",
+      "timestamp": "timestamp",
+      "errorDetail": "error_detail"
+    }
+  },
+  "rateLimit": {
+    "minDelayMs": 4000,
+    "jitterMs": 2000,
+    "batchSize": 20,
+    "batchCooldownMs": 60000,
+    "maxMessagesPerHour": 120
+  },
+  "response": {
+    "firstResponseTimeoutMs": 30000,
+    "settleWindowMs": 4000
+  },
+  "sessionReset": {
+    "strategy": "hybrid",
+    "resetCommand": "reiniciar",
+    "sessionTimeoutMs": 180000,
+    "hybridCooldownMs": 5000
+  },
+  "sessionSetup": {
+    "messages": [
+      "Hola",
+      "Guía de productos",
+      {
+        "message": "No identificarme",
+        "ifPreviousMatches": "no identificarme|tipo de documento"
+      }
+    ],
+    "abortSessionOnFailure": true
+  },
+  "authDir": "./auth_info"
+}
